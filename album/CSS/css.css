@@ -1,0 +1,610 @@
+/* 导航栏 */
+.nav-header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    z-index: 1000;
+    background: linear-gradient(135deg, #2c3e50 0%, #4a6572 100%);
+    box-shadow: 0 2px 10px rgba(59, 59, 59, 0.9);
+    color: aliceblue;
+    transition: all 1s ease;
+}
+
+.navbar{
+    padding: 8px 24px;
+}
+
+.cou{
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-cou{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 汉堡菜单按钮 */
+.hamburger{
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+    padding: 5px;
+    z-index: 1001;
+}
+
+.hamburger span{
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: aliceblue;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1){
+    transform: rotate(45deg) translate(5px, 6px);
+}
+
+.hamburger.active span:nth-child(2){
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3){
+    transform: rotate(-45deg) translate(5px, -6px);
+}
+
+.logo h1{
+    color: #d4af37;
+    font-size: 30px;
+    font-family: 宋体;
+    letter-spacing: 1px;
+    font-weight: 1000;
+}
+
+.logo span{
+    display: inline-block;
+    color: whitesmoke;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.nav-list{
+    display: flex;
+}
+
+.nav-list a{
+    position: relative;
+    margin-right: 32px;
+    color: aliceblue;
+    font-size: 20px;
+    font-weight: 500;
+    transition: color 0.6s ease;
+}
+
+.nav-list a:after{
+    content: ' ';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #d4af37;
+    transition: width 0.6s ease;
+}
+
+.nav-list a:hover:after{
+    width: 100%;
+}
+
+.nav-list a:hover{
+    color: #d4af37;
+    background: rgba(212, 175, 55, 0.1);
+}
+
+/* 留白部分 */
+.whitespace {
+    width: 100vw;
+}
+
+.whitespace.w-1 {
+    height: 50vh;
+}
+
+.whitespace.w-2 {
+    height: 45vh;
+}
+
+/* 图片滚动区域 */
+.gallery-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20em;
+}
+
+/* 专辑名称列表 */
+.project {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* 编号 */
+.index{
+    display: flex;
+    position: relative;
+    flex: 1;
+    align-items: center;
+    height: 100vh;
+    padding-left: 2em;
+}
+
+.mask{
+    position: relative;
+    left: 0;
+    height: auto;
+    will-change: transform;
+}
+
+.mask h1{
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 56px;
+    position: relative;
+    opacity: 1;
+    margin: 0;
+    will-change: transform;
+    transition: all 0.5s ease;
+    transform: translateY(0);
+}
+
+.mask h1 span{
+    display: inline-block;
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+}
+
+.project.active .mask h1{
+    transform: translateY(-50px);
+    opacity: 1;
+}
+
+.project:not(.active) .mask h1{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project.active .mask h1 span{
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+}
+
+.project:not(.active) .mask h1 span{
+    transform: translateY(0) !important;
+    opacity: 0.3 !important;
+}
+
+/* 左侧数字样式 */
+.digit-wrapper,
+.digit-wrapper span{
+    display: inline-block;
+    position: relative;
+    transform: translateY(-650px);
+    will-change: transform;
+}
+
+/* 左侧图片 */
+.images{
+    display: flex;
+    flex: 6;
+    flex-direction: column;
+    gap: 1em;
+    height: 109vh;
+    padding-right: 1em;
+    transform: translateY(-200px);
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    overflow-y: auto;
+}
+
+.img{
+    width: 200px;
+    background-color: #fff;
+    overflow: hidden;
+    border-radius: 20px;
+    transform: translateY(20px);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.project.album-container.active .img{
+    transform: translateY(0);
+    opacity: 0.9;
+}
+
+.project.active .img:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.img img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.9;
+    transition: all 0.5s ease;
+}
+
+.img:hover img{
+    opacity: 1;
+}
+
+/* 专辑名称 */
+.project-names{
+    position: fixed;
+    width: 245px;
+    top: 50vh;
+    left: 45%;
+    z-index: 100;
+    transform: translateY(-50%);
+}
+
+.project-names .name{
+    position: relative;
+    height: 24px;
+    margin-bottom: 24px;
+    opacity: 0.5;
+    transition: opacity 0.5s ease;
+}
+
+.project-names .name.active{
+    opacity: 1;
+}
+
+.project-names .name p{
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 300;
+    font-size: 14px;
+    margin: 0;
+    transition: color 0.5s ease;
+}
+
+.project-names .name.name.active p{
+    color: #fff;
+}
+
+.project-names .name span{
+    display: inline-block;
+    width: 90px;
+    font-weight: 300;
+    color: #999;
+}
+
+/* 指向专辑箭头 */
+.indicator{
+    position: relative;
+    top: 0;
+    width: auto;
+    height: auto;
+    align-items: center;
+    z-index: 1000;
+    will-change: transform;
+    transform: none !important;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.indicator::before{
+    content: ' ';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: pulse 2s infinite;
+}
+
+.symbol {
+    position: absolute;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background-color: #fff;
+    clip-path: polygon(1px 50%, 100% 100%, 100% 0);
+}
+
+/* 右侧专辑对应歌曲列表 */
+.song-list-container{
+    position: fixed;
+    top: 15vh;
+    right: 32px;
+    width: 50vh;
+    max-height: 40vh;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.song-list{
+    display: none;
+    position: relative;
+    width: 100%;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.song-list.active{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    opacity: 1;
+}
+
+.song-list h3{
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 0.5em;
+    margin-bottom: 0.5em;
+    width: 100%;
+    color: #fff;
+    min-width: 80px;
+}
+
+.song-list ul{
+    flex: 1;
+    margin: 0;
+    padding: 0;
+}
+
+.song-list li{
+    font-size: 14px;
+    font-weight: 300;
+    margin-bottom: 0.5em;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+}
+
+.song-section{
+    margin-top: 20px;
+}
+
+/* 右下角专辑图片 */
+.preview-img{
+    position: fixed;
+    bottom: 2em;
+    right: 2em;
+    max-width: 40vw;
+    height: calc(45vh - 2em);
+    z-index: 5;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(20px);
+    transition: transform 0.5s ease;
+}
+
+.preview-img img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.preview-img.animate img{
+    opacity: 0;
+    transform: scale(1.1);
+}
+
+/* 页脚 */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    color: rgba(213, 211, 211, 0.9);
+    text-align: center;
+    padding: 15px 0;
+    z-index: 1000;
+    margin: 0;
+}
+
+/* ========== 响应式 ========== */
+
+/* 平板 (<=992px) */
+@media (max-width: 992px) {
+    .project {
+        height: auto;
+        min-height: 100vh;
+        flex-direction: column;
+        padding: 80px 20px 40px;
+    }
+
+    .index {
+        height: auto;
+        padding-left: 0;
+        padding-bottom: 20px;
+        flex: none;
+    }
+
+    .images {
+        flex: none;
+        height: auto;
+        transform: none;
+        padding-right: 0;
+    }
+
+    .img {
+        width: 150px;
+    }
+
+    .project-names {
+        position: fixed;
+        left: 15px;
+        top: auto;
+        bottom: 60px;
+        transform: none;
+        width: auto;
+        max-width: 60vw;
+    }
+
+    .project-names .name p {
+        font-size: 12px;
+    }
+
+    .song-list-container {
+        right: 15px;
+        width: 30vh;
+        max-height: 30vh;
+    }
+
+    .preview-img {
+        max-width: 30vw;
+        height: calc(30vh - 2em);
+    }
+}
+
+/* 手机 (<=768px) */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-list {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: linear-gradient(135deg, #2c3e50 0%, #4a6572 100%);
+        flex-direction: column;
+        padding: 80px 30px 30px;
+        gap: 0;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+        overflow-y: auto;
+    }
+
+    .nav-list.active {
+        right: 0;
+    }
+
+    .nav-list li {
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav-list a {
+        display: block;
+        padding: 15px 0;
+        margin-right: 0;
+        font-size: 18px;
+    }
+
+    .nav-list a:after {
+        display: none;
+    }
+
+    .gallery-container {
+        gap: 10em;
+    }
+
+    .project {
+        min-height: auto;
+        padding: 80px 15px 100px;
+    }
+
+    .mask h1 {
+        font-size: 36px;
+    }
+
+    .img {
+        width: 120px;
+    }
+
+    /* 隐藏固定侧边元素，在移动端简化 */
+    .project-names {
+        display: none;
+    }
+
+    .song-list-container {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 100%;
+        max-height: none;
+        margin-top: 20px;
+    }
+
+    .song-list.active {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .preview-img {
+        position: relative;
+        bottom: auto;
+        right: auto;
+        max-width: 100%;
+        height: 200px;
+        margin-top: 20px;
+        border-radius: 15px;
+    }
+
+    .footer {
+        position: relative;
+    }
+
+    .whitespace.w-1 {
+        height: 30vh;
+    }
+
+    .whitespace.w-2 {
+        height: 20vh;
+    }
+}
+
+/* 小手机 (<=480px) */
+@media (max-width: 480px) {
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    .logo span {
+        font-size: 12px;
+    }
+
+    .navbar {
+        padding: 6px 15px;
+    }
+
+    .mask h1 {
+        font-size: 28px;
+    }
+
+    .img {
+        width: 100px;
+    }
+
+    .song-list li {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .img, .preview-img, .project-names .name, .nav-list a {
+        transition: none !important;
+    }
+    .mask h1 span, .digit-wrapper span {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,46 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li{
+    list-style: none;
+}
+
+a{
+    color: #333;
+    text-decoration: none;
+}
+
+body { 
+    font-family: 'SimSun', 'Hiragino Sans GB', sans-serif; 
+    line-height: 1.6; 
+    background: linear-gradient(135deg, #2c3e50 0%, #4a6572 100%);
+    color: #333;
+}
+
+.wrapper{
+    position: relative;
+}
+
+.wrapper-title{
+    padding-top: 25px;
+    /* margin-top: 20px; */
+    text-align: center;
+    font-size: 36px;
+    color: #f4d03f;
+    position: relative;
+    font-weight: 800;
+}
+
+.wrapper-title::after{
+    content: " ";
+    display: block;
+    width: 120px;
+    height: 2px;
+    background:  #d4af37;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    border-radius: 20px;
+}

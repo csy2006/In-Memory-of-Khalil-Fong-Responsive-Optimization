@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言专区</title>
+    <link rel="icon" href="../home/image/002.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./CSS/css.css">
+    <link rel="stylesheet" href="./CSS/base.css">
+    <link rel="stylesheet" href="./CSS/animation.css">
+    <link rel="stylesheet" href="./CSS/autochange.css">
+    
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="nav-header">
+        <nav class="navbar">
+            <div class="cou nav-cou">
+                <div class="logo">
+                    <a href="../In Memory of Khalil Fong.html">
+                        <b><h1>In Memory of Khalil Fong</h1></b>
+                        <span>© Young__Yang 保留所有权利.</span>
+                    </a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-list">
+                    <li><a href="../In Memory of Khalil Fong.html">返回首页</a></li>
+                    <li><a href="../about/about.html">关于方大同</a></li>
+                    <li><a href="../album/album.html">专辑</a></li>
+                    <li><a href="../news/news.html">旧闻动态</a></li>
+                    <li><a href="../author/author.html">关于开发者</a></li>
+                </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- 留言专区 -->
+    <div class="container">
+        <h2 class="section-title">留言专区</h2>
+        <div class="fan-section">
+            <div class="fan-form">
+                <h3>留言板</h3>
+                <form id="message-form">
+                    <div class="form-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" class="form-control" required maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">邮箱</label>
+                        <input type="email" id="email" class="form-control" placeholder="选填">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">留言</label>
+                        <textarea id="message" class="form-control" required maxlength="500" placeholder="请输入你的留言..."></textarea>
+                        <div class="form-num">
+                            <span id="char-count">0</span>/500
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>提交留言
+                    </button>
+                </form>
+            </div>
+            <div class="fan-messages">
+                <h3>最新留言</h3>
+                <span class="message-count">共 <span id="message-count">0</span> 条留言</span>
+            </div>
+        </div>
+    </div>
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>© 2026 Young__Yang. All rights reserved.</p>
+    </footer>
+    <script src="./JS/js.js"></script>
+</body>
+</html>

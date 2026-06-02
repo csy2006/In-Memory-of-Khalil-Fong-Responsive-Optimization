@@ -1,0 +1,44 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li{
+    list-style: none;
+}
+
+a{
+    color: #333;
+    text-decoration: none;
+}
+
+body { 
+    font-family: 'SimSun', 'Hiragino Sans GB', sans-serif; 
+    line-height: 1.6; 
+    background: linear-gradient(135deg, #2c3e50 0%, #4a6572 100%);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* 防止文本框拉伸 */
+textarea {
+  resize: none;
+}
+
+/* placeholder */
+input::placeholder, textarea::placeholder {
+    color: #c5c5c5;
+    font-size: 16px;
+    font-weight: 300;
+    opacity: 1;
+}
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+    display: none;
+}

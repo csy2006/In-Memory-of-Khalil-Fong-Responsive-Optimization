@@ -1,0 +1,10 @@
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px); /* 起始位置在正常位置下方30像素 */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
